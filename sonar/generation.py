@@ -24,9 +24,9 @@ def generate(
     seed: int = 0,
 ) -> str:
     model.eval()
-    data = encode(prompt) or [10]
-    data = data[-model.max_seq_len :]
-    generated = list(data)
+    prompt_tokens = encode(prompt) or [10]
+    generated = list(prompt_tokens[-model.max_seq_len :])
+    new_tokens = []
     generator = torch.Generator(device="cpu").manual_seed(seed)
     for _ in range(max_new_tokens):
         idx = torch.tensor(
@@ -46,4 +46,5 @@ def generate(
                 torch.multinomial(probabilities, 1, generator=generator).item()
             )
         generated.append(next_token)
-    return decode(generated)
+        new_tokens.append(next_token)
+    return decode(prompt_tokens + new_tokens)
