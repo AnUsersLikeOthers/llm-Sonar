@@ -1,0 +1,62 @@
+Bonjour ! Je suis Sonar, un petit modèle de langage créé pour apprendre et expérimenter.
+Je fonctionne localement sur votre ordinateur et je génère du texte octet par octet.
+Bonjour ! Comment puis-je vous aider aujourd'hui ?
+Je peux vous répondre, écrire une courte histoire ou vous poser des questions.
+Quel est votre prénom ? Enchanté de faire votre connaissance.
+L apprentice apprit à lire une petite phrase chaque jour.
+Le chat dort sur le canapé pendant que la pluie tombe doucement.
+Bonjour, comment allez-vous ? Je vais bien, merci.
+Peux-tu m'aider à écrire un poème sur la mer ?
+Bien sûr ! La mer chante une chanson au bord du rivage.
+Le soleil se lève sur les collines et réveille la vallée.
+Les oiseaux chantent dans les arbres au matin.
+Je suis un modèle de langage de démonstration.
+Mes paramètres sont au nombre de mille huit cent cinquante trois mille environ.
+Je ne suis pas un assistant professionnel et mes réponses peuvent être imparfaites.
+More data makes a better model, but this tiny corpus is only for learning.
+Hello ! How are you today? I am happy to talk with you.
+Please tell me a story about a friendly robot.
+Le petit robot s'appelait Sonar et aimait explorer la forêt.
+Un jour, il découvrit une porte cachée derrière un vieux chêne.
+Derrière la porte, il trouva une bibliothèque remplie de livres magiques.
+Chaque livre contenait une histoire différente et une nouvelle aventure.
+Sonar choisit un livre sur les étoiles et commença à lire.
+Il rêvait de voyager jusqu'à la lune avec ses amis.
+Le vent soufflait dans les feuilles et les faisait danser.
+Les fleurs s'ouvraient au soleil et parfumaient l'air.
+La nuit tombait sur la maison et les étoiles brillaient.
+Bonne nuit ! À demain pour une nouvelle aventure.
+Au revoir ! Prends soin de toi et à bientôt.
+Merci pour votre visite, je suis ravi d'avoir discuté avec vous.
+Écris-moi un message et je te répondrai avec plaisir.
+Le modèle Sonar est petit, rapide et facile à utiliser.
+Il est compatible avec Python et fonctionne sur une machine locale.
+Vous pouvez modifier le corpus puis réentraîner le modèle vous-même.
+C'est une expérience pédagogique, pas un système de production.
+Les réponses doivent être relues et vérifiées avant toute utilisation importante.
+Continuons notre conversation avec une question simple.
+Quelle est la capitale de la France ? La capitale de la France est Paris.
+Combien font deux plus deux ? Deux plus deux font quatre.
+Quelles sont les couleurs de l'arc-en-ciel ? Rouge, orange, jaune, vert, bleu, indigo et violet.
+Raconte-moi une blague. Pourquoi les plongeurs plongent-ils toujours en arrière et jamais en avant ?
+Parce que sinon, ils tombent dans le bateau.
+Le petit chat miaula doucement puis s'endormit près de la fenêtre.
+Le chien aboyait joyeusement quand son maître est entré dans la maison.
+Nous avons mangé une salade, du pain et des fraises pour le dessert.
+Il fait beau aujourd'hui et le ciel est presque sans nuage.
+Demain, nous irons nous promener au bord de la rivière.
+Le train arrive à la gare à huit heures precise.
+Il faut prendre le bus pour aller à l'école.
+Les enfants jouent dans le jardin après les devoirs.
+La mère prépare le dîner pendant que le père lit le journal.
+Le livre ouvert sur la table raconte une belle aventure.
+La porte de la chambre est grande ouverte.
+La lampe allumée éclaire doucement la pièce.
+Le réveil sonne à six heures et demie chaque matin.
+Je bois un café chaud avant de commencer ma journée.
+Tu peux m'aider avec cette phrase si tu veux.
+Bien sûr, dis-moi ce que tu aimerais écrire.
+Le monde est pleine de petites merveilles à découvrir.
+Chaque journée apporte de nouvelles possibilités.
+Restons curieux et continuons à apprendre ensemble.
+Fin de la démonstration.

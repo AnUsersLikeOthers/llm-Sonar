@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Sonar</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #101419; color: #e8edf2; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+    h1 { margin-bottom: 8px; }
+    .subtitle { color: #9aa8b5; margin-top: 0; }
+    .card { background: #18202a; border: 1px solid #2b3947; border-radius: 14px; padding: 20px; margin-top: 20px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; }
+    textarea { width: 100%; box-sizing: border-box; min-height: 110px; resize: vertical; border: 1px solid #3a4b5c; border-radius: 9px; background: #101419; color: inherit; padding: 12px; font: inherit; }
+    .settings { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0; }
+    .settings label { font-size: 14px; color: #b7c3ce; }
+    input { width: 90px; margin-top: 5px; padding: 7px; border: 1px solid #3a4b5c; border-radius: 7px; background: #101419; color: inherit; }
+    button { border: 0; border-radius: 9px; padding: 11px 18px; background: #63b3ed; color: #101419; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    pre { white-space: pre-wrap; word-break: break-word; min-height: 80px; margin-bottom: 0; font: inherit; }
+    #status { color: #9aa8b5; font-size: 14px; }
+    #error { color: #ff9b9b; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>LLM Sonar</h1>
+  <p class="subtitle">Petit modèle Transformer local — environ 1,853 M de paramètres</p>
+  <div class="card">
+    <form id="generate-form">
+      <label for="prompt">Votre message</label>
+      <textarea id="prompt" placeholder="Bonjour, présente-toi...">Bonjour ! Présente-toi en une phrase.</textarea>
+      <div class="settings">
+        <label>Longueur
+          <input id="max_new_tokens" type="number" min="1" max="160" value="80">
+        </label>
+        <label>Température
+          <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.8">
+        </label>
+        <label>Top K
+          <input id="top_k" type="number" min="0" max="256" value="40">
+        </label>
+      </div>
+      <button id="generate-button" type="submit">Générer</button>
+      <p id="error" role="alert"></p>
+    </form>
+  </div>
+  <div class="card">
+    <label for="output">Réponse</label>
+    <pre id="output">La réponse apparaît ici.</pre>
+  </div>
+  <p id="status">Chargement du modèle...</p>
+</main>
+<script>
+  const form = document.getElementById('generate-form');
+  const button = document.getElementById('generate-button');
+  const output = document.getElementById('output');
+  const error = document.getElementById('error');
+
+  fetch('/api/status')
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('status').textContent = `${data.name} — ${data.parameters.toLocaleString('fr-FR')} paramètres`;
+    })
+    .catch(() => {
+      document.getElementById('status').textContent = 'Modèle indisponible';
+    });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    error.textContent = '';
+    output.textContent = 'Génération en cours...';
+    try {
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          prompt: document.getElementById('prompt').value,
+          max_new_tokens: Number(document.getElementById('max_new_tokens').value),
+          temperature: Number(document.getElementById('temperature').value),
+          top_k: Number(document.getElementById('top_k').value)
+        })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Erreur de génération');
+      output.textContent = data.text;
+    } catch (exception) {
+      output.textContent = 'La réponse apparaît ici.';
+      error.textContent = exception.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
