@@ -1,0 +1,15 @@
+{
+  "vocab_size": 4096,
+  "context_length": 128,
+  "d_model": 128,
+  "n_heads": 4,
+  "n_layers": 4,
+  "ff_dim": 512,
+  "dropout": 0.1,
+  "batch_size": 16,
+  "learning_rate": 0.0003,
+  "epochs": 10,
+  "corpus_path": "corpus_radar.txt",
+  "tokenizer_path": "tokenizer.json",
+  "model_path": "radar_model.pt"
+}
